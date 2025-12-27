@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-init
+      author: pavlo
+      changes: []
