@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-admin
+      author: pavlo
+      changes:
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: admin@carsharing.com
+              - column:
+                  name: first_name
+                  value: Admin
+              - column:
+                  name: last_name
+                  value: User
+              - column:
+                  name: password
+                  value: "$2a$10$7sJ9U3fC5N3H5r2q0bG4eOZ6cZJ9Yw9Tq6ZP9rX5QZKZ9mH9q"
+              - column:
+                  name: is_deleted
+                  valueBoolean: false
+
+        # 2️⃣ Привязываем роль MANAGER к этому пользователю
+        - insert:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'admin@carsharing.com')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name = 'MANAGER')"

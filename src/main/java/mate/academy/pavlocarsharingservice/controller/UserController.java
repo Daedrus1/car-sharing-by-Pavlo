@@ -3,13 +3,10 @@ package mate.academy.pavlocarsharingservice.controller;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import mate.academy.pavlocarsharingservice.dto.UpdateUserProfileRequestDto;
 import mate.academy.pavlocarsharingservice.dto.UpdateUserRoleRequestDto;
 import mate.academy.pavlocarsharingservice.dto.UserDto;
-import mate.academy.pavlocarsharingservice.mapper.UserMapper;
-import mate.academy.pavlocarsharingservice.repository.UserRepository;
 import mate.academy.pavlocarsharingservice.service.UserService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
