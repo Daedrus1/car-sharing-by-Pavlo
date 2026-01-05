@@ -18,12 +18,11 @@ databaseChangeLog:
                   value: User
               - column:
                   name: password
-                  value: "$2a$10$7sJ9U3fC5N3H5r2q0bG4eOZ6cZJ9Yw9Tq6ZP9rX5QZKZ9mH9q"
+                  value: "$2a$10$YOb3adLQ16R/9Sbdamqj2uJ5eEwAMhIX2L88GpteZubuEZrQG9W9m"
               - column:
                   name: is_deleted
                   valueBoolean: false
 
-        # 2️⃣ Привязываем роль MANAGER к этому пользователю
         - insert:
             tableName: users_roles
             columns:
