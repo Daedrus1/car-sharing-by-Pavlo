@@ -40,7 +40,6 @@ public class SecurityConfig {
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
-                // чтобы spring не включал лишние механизмы логина
                 .httpBasic(b -> b.disable())
                 .formLogin(f -> f.disable());
 

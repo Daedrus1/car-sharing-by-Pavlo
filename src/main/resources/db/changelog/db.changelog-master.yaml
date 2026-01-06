@@ -7,3 +7,5 @@ databaseChangeLog:
       file: db/changelog/changes/003-cars-table.yaml
   - include:
       file: db/changelog/changes/004-create-admin.yaml
+  - include:
+      file: db/changelog/changes/005-create-rental-table.yaml
