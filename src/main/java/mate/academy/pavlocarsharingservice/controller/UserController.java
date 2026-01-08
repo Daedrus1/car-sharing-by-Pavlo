@@ -20,7 +20,7 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/me")
-    @PreAuthorize("hasRole('CUSTOMER')")
+    @PreAuthorize("hasAnyRole('CUSTOMER','MANAGER')")
     public UserDto getInfo(Authentication authentication) {
         String email = authentication.getName();
         return userService.getByEmail(email);

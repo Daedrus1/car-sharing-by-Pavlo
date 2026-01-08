@@ -63,6 +63,7 @@ public class RentalServiceImpl implements RentalService {
     }
 
     @Override
+    @Transactional
     public RentalDto getRentalById(Long id) {
         Rental rental = rentalRepository.findById(id)
                 .orElseThrow(() -> new RentalException("Rental not found with id: " + id));
@@ -118,6 +119,7 @@ public class RentalServiceImpl implements RentalService {
     }
 
     @Override
+    @Transactional
     public List<RentalDto> getRentals(Long userId, Boolean isActive) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
