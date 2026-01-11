@@ -44,16 +44,15 @@ public class PaymentController {
     }
 
     @GetMapping("/success")
-    @PreAuthorize("hasAnyRole('CUSTOMER','MANAGER')")
     public PaymentDto paymentSuccess(@RequestParam("session_id") String sessionId) {
         return paymentService.markSuccessBySessionId(sessionId);
     }
 
     @GetMapping("/cancel")
-    @PreAuthorize("hasAnyRole('CUSTOMER','MANAGER')")
     public PaymentDto paymentCancel(@RequestParam("session_id") String sessionId) {
         return paymentService.markCancelBySessionId(sessionId);
     }
+
 
 
 }

@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: update-payments-session-columns
+      author: pavlo
+      changes:
+        - modifyDataType:
+            tableName: payments
+            columnName: session_url
+            newDataType: text
+        - modifyDataType:
+            tableName: payments
+            columnName: session_id
+            newDataType: text

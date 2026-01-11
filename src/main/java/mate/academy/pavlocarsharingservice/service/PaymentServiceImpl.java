@@ -140,23 +140,13 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     @Transactional
     public PaymentDto markSuccessBySessionId(String sessionId) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String email = auth.getName();
+        if (sessionId == null || sessionId.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "session_id is required");
+        }
 
-        User currentUser = userRepository.findByEmail(email)
+        Payment payment = paymentRepository.findBySessionId(sessionId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Authenticated user not found: " + email));
-
-        boolean isManager = auth.getAuthorities().stream()
-                .anyMatch(a -> "ROLE_MANAGER".equals(a.getAuthority()));
-
-        Payment payment = isManager
-                ? paymentRepository.findBySessionId(sessionId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Payment not found with sessionId: " + sessionId))
-                : paymentRepository.findBySessionIdAndRentalUserId(sessionId, currentUser.getId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Payment not found for this user"));
+                        HttpStatus.NOT_FOUND, "Payment not found with sessionId: " + sessionId));
 
         if (payment.getStatus() != PaymentStatus.PENDING) {
             throw new ResponseStatusException(
@@ -171,23 +161,13 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     @Transactional
     public PaymentDto markCancelBySessionId(String sessionId) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String email = auth.getName();
+        if (sessionId == null || sessionId.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "session_id is required");
+        }
 
-        User currentUser = userRepository.findByEmail(email)
+        Payment payment = paymentRepository.findBySessionId(sessionId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Authenticated user not found: " + email));
-
-        boolean isManager = auth.getAuthorities().stream()
-                .anyMatch(a -> "ROLE_MANAGER".equals(a.getAuthority()));
-
-        Payment payment = isManager
-                ? paymentRepository.findBySessionId(sessionId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Payment not found with sessionId: " + sessionId))
-                : paymentRepository.findBySessionIdAndRentalUserId(sessionId, currentUser.getId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Payment not found for this user"));
+                        HttpStatus.NOT_FOUND, "Payment not found with sessionId: " + sessionId));
 
         if (payment.getStatus() != PaymentStatus.PENDING) {
             throw new ResponseStatusException(

@@ -36,6 +36,8 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/swagger-resources/**",
                                 "/webjars/**",
+                                "/payments/success",
+                                "/payments/cancel",
                                 "/error"
                         ).permitAll()
                         .anyRequest().authenticated()
