@@ -14,7 +14,6 @@ import mate.academy.pavlocarsharingservice.model.User;
 import mate.academy.pavlocarsharingservice.repository.CarRepository;
 import mate.academy.pavlocarsharingservice.repository.RentalRepository;
 import mate.academy.pavlocarsharingservice.repository.UserRepository;
-import mate.academy.pavlocarsharingservice.service.RentalService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
