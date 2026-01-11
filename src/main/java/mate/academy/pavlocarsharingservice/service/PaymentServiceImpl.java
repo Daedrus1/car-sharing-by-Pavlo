@@ -1,5 +1,7 @@
 package mate.academy.pavlocarsharingservice.service;
 
+import com.stripe.exception.StripeException;
+import com.stripe.model.checkout.Session;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -29,6 +31,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final UserRepository userRepository;
     private final RentalRepository rentalRepository;
     private final PaymentMapper paymentMapper;
+    private final StripeService stripeService;
 
     @Override
     @Transactional
@@ -71,12 +74,22 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setStatus(PaymentStatus.PENDING);
         payment.setRental(rental);
         payment.setAmount(amount);
-        payment.setSessionId(null);
-        payment.setSessionUrl(null);
 
         Payment saved = paymentRepository.save(payment);
+
+        try {
+            Session session = stripeService.createCheckoutSession(saved.getId(), saved.getAmount());
+            saved.setSessionId(session.getId());
+            saved.setSessionUrl(session.getUrl());
+            saved = paymentRepository.save(saved);
+        } catch (StripeException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY, "Stripe error: " + e.getMessage());
+        }
+
         return paymentMapper.toDto(saved);
     }
+
 
     @Override
     @Transactional
@@ -126,7 +139,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     @Transactional
-    public PaymentDto markSuccessByPaymentId(Long paymentId) {
+    public PaymentDto markSuccessBySessionId(String sessionId) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
 
@@ -138,10 +151,10 @@ public class PaymentServiceImpl implements PaymentService {
                 .anyMatch(a -> "ROLE_MANAGER".equals(a.getAuthority()));
 
         Payment payment = isManager
-                ? paymentRepository.findById(paymentId)
+                ? paymentRepository.findBySessionId(sessionId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Payment not found with id: " + paymentId))
-                : paymentRepository.findByIdAndRentalUserId(paymentId, currentUser.getId())
+                        HttpStatus.NOT_FOUND, "Payment not found with sessionId: " + sessionId))
+                : paymentRepository.findBySessionIdAndRentalUserId(sessionId, currentUser.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Payment not found for this user"));
 
@@ -155,10 +168,9 @@ public class PaymentServiceImpl implements PaymentService {
         return paymentMapper.toDto(saved);
     }
 
-
     @Override
     @Transactional
-    public PaymentDto markCancelByPaymentId(Long paymentId) {
+    public PaymentDto markCancelBySessionId(String sessionId) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
 
@@ -170,10 +182,10 @@ public class PaymentServiceImpl implements PaymentService {
                 .anyMatch(a -> "ROLE_MANAGER".equals(a.getAuthority()));
 
         Payment payment = isManager
-                ? paymentRepository.findById(paymentId)
+                ? paymentRepository.findBySessionId(sessionId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Payment not found with id: " + paymentId))
-                : paymentRepository.findByIdAndRentalUserId(paymentId, currentUser.getId())
+                        HttpStatus.NOT_FOUND, "Payment not found with sessionId: " + sessionId))
+                : paymentRepository.findBySessionIdAndRentalUserId(sessionId, currentUser.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Payment not found for this user"));
 
@@ -186,5 +198,6 @@ public class PaymentServiceImpl implements PaymentService {
         Payment saved = paymentRepository.save(payment);
         return paymentMapper.toDto(saved);
     }
+
 }
 

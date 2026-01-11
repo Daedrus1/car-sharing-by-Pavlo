@@ -44,17 +44,16 @@ public class PaymentController {
     }
 
     @GetMapping("/success")
-    @Operation(summary = "Mark payment as successful")
     @PreAuthorize("hasAnyRole('CUSTOMER','MANAGER')")
-    public PaymentDto paymentSuccess(@RequestParam Long paymentId) {
-        return paymentService.markSuccessByPaymentId(paymentId);
+    public PaymentDto paymentSuccess(@RequestParam("session_id") String sessionId) {
+        return paymentService.markSuccessBySessionId(sessionId);
     }
 
     @GetMapping("/cancel")
-    @Operation(summary = "Cancel payment")
     @PreAuthorize("hasAnyRole('CUSTOMER','MANAGER')")
-    public PaymentDto paymentCancel(@RequestParam Long paymentId) {
-        return paymentService.markCancelByPaymentId(paymentId);
+    public PaymentDto paymentCancel(@RequestParam("session_id") String sessionId) {
+        return paymentService.markCancelBySessionId(sessionId);
     }
+
 
 }

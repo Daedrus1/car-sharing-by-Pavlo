@@ -12,4 +12,5 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     Optional<Payment> findByIdAndRentalUserId(Long id, Long userId);
     boolean existsByRentalIdAndStatus(Long rentalId, PaymentStatus status);
     Optional<Payment> findBySessionId(String sessionId);
+    Optional<Payment> findBySessionIdAndRentalUserId(String sessionId, Long userId);
 }

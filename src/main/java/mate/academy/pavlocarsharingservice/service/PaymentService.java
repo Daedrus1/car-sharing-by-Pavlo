@@ -9,6 +9,7 @@ public interface PaymentService {
     PaymentDto createPayment(PaymentRequestDto paymentRequestDto);
     Page<PaymentDto> getAll(Pageable pageable);
     PaymentDto getById(Long id);
-    PaymentDto markSuccessByPaymentId(Long paymentId);
-    PaymentDto markCancelByPaymentId(Long paymentId);
+    PaymentDto markSuccessBySessionId(String sessionId);
+    PaymentDto markCancelBySessionId(String sessionId);
+
 }
