@@ -1,6 +1,6 @@
 package mate.academy.pavlocarsharingservice.service;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.temporal.ChronoUnit;
@@ -8,8 +8,6 @@ import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import mate.academy.pavlocarsharingservice.dto.PaymentDto;
 import mate.academy.pavlocarsharingservice.dto.PaymentRequestDto;
-import mate.academy.pavlocarsharingservice.exception.PaymentException;
-import mate.academy.pavlocarsharingservice.exception.RentalException;
 import mate.academy.pavlocarsharingservice.mapper.PaymentMapper;
 import mate.academy.pavlocarsharingservice.model.*;
 import mate.academy.pavlocarsharingservice.repository.PaymentRepository;
@@ -33,6 +31,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final PaymentMapper paymentMapper;
 
     @Override
+    @Transactional
     public PaymentDto createPayment(PaymentRequestDto paymentRequestDto) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
