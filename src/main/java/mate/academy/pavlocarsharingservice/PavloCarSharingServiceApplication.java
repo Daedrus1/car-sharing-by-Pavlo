@@ -1,10 +1,13 @@
 package mate.academy.pavlocarsharingservice;
 
+import mate.academy.pavlocarsharingservice.telegram.TelegramProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @SpringBootApplication
+@EnableConfigurationProperties(TelegramProperties.class)
 public class PavloCarSharingServiceApplication {
 
     public static void main(String[] args) {
