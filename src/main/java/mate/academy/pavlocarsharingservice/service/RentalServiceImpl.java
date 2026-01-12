@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import mate.academy.pavlocarsharingservice.dto.RentalDto;
 import mate.academy.pavlocarsharingservice.dto.RentalRequestDto;
 import mate.academy.pavlocarsharingservice.exception.RentalException;
@@ -14,10 +15,12 @@ import mate.academy.pavlocarsharingservice.model.User;
 import mate.academy.pavlocarsharingservice.repository.CarRepository;
 import mate.academy.pavlocarsharingservice.repository.RentalRepository;
 import mate.academy.pavlocarsharingservice.repository.UserRepository;
+import mate.academy.pavlocarsharingservice.telegram.TelegramNotificationService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RentalServiceImpl implements RentalService {
@@ -26,6 +29,7 @@ public class RentalServiceImpl implements RentalService {
     private final RentalMapper rentalMapper;
     private final CarRepository carRepository;
     private final UserRepository userRepository;
+    private final TelegramNotificationService telegram;
 
     @Override
     @Transactional
@@ -55,9 +59,22 @@ public class RentalServiceImpl implements RentalService {
         rental.setCar(car);
         rental.setUser(user);
 
+
         Rental savedRental = rentalRepository.save(rental);
         carRepository.save(car);
 
+        try {
+            telegram.sendMessage(
+                    "✅ New rental created!\n"
+                            + "rentalId: " + savedRental.getId() + "\n"
+                            + "carId: " + savedRental.getCar().getId() + "\n"
+                            + "userId: " + savedRental.getUser().getId() + "\n"
+                            + "from: " + savedRental.getRentalDate() + "\n"
+                            + "to: " + savedRental.getReturnDate()
+            );
+        } catch (Exception e) {
+            log.warn("Failed to send Telegram notification for rentalId={}", savedRental.getId(), e);
+        }
         return rentalMapper.toDto(savedRental);
     }
 

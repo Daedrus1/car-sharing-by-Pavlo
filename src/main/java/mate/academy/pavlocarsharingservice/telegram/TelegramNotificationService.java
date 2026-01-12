@@ -1,7 +1,6 @@
 package mate.academy.pavlocarsharingservice.telegram;
 
 import java.net.URI;
-import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -25,15 +24,17 @@ public class TelegramNotificationService {
         URI uri = UriComponentsBuilder
                 .fromHttpUrl("https://api.telegram.org")
                 .pathSegment("bot" + props.botToken(), "sendMessage")
-                .queryParam("chat_id", props.chatId())
-                .queryParam("text", text)
-                .build(true)
+                .build()
                 .toUri();
 
         restClient.post()
                 .uri(uri)
-                .body(Map.of())
+                .body(java.util.Map.of(
+                        "chat_id", props.chatId(),
+                        "text", text
+                ))
                 .retrieve()
                 .toBodilessEntity();
     }
+
 }

@@ -1,5 +1,6 @@
 package mate.academy.pavlocarsharingservice.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import mate.academy.pavlocarsharingservice.model.Rental;
@@ -16,5 +17,7 @@ public interface RentalRepository extends JpaRepository<Rental, Long> {
     List<Rental> findAllByActualReturnDateIsNull();
 
     List<Rental> findAllByActualReturnDateIsNotNull();
+
+    List<Rental> findAllByActualReturnDateIsNullAndReturnDateBefore(LocalDate date);
 
 }
