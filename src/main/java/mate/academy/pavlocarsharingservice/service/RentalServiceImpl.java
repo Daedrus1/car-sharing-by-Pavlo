@@ -65,7 +65,7 @@ public class RentalServiceImpl implements RentalService {
 
         try {
             telegram.sendMessage(
-                    "✅ New rental created!\n"
+                    "New rental created!\n"
                             + "rentalId: " + savedRental.getId() + "\n"
                             + "carId: " + savedRental.getCar().getId() + "\n"
                             + "userId: " + savedRental.getUser().getId() + "\n"
