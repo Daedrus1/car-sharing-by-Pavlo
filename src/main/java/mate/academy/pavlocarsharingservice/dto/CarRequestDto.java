@@ -5,9 +5,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import lombok.Data;
+import lombok.experimental.Accessors;
 import mate.academy.pavlocarsharingservice.model.CarTypeName;
 
 @Data
+@Accessors(chain = true)
 public class CarRequestDto {
 
     @NotBlank

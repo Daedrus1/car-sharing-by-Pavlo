@@ -3,6 +3,7 @@ package mate.academy.pavlocarsharingservice.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 @Entity
 @Table(name = "roles")
