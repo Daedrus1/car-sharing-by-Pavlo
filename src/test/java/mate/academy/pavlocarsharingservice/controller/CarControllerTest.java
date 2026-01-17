@@ -2,8 +2,6 @@ package mate.academy.pavlocarsharingservice.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
-import java.util.Arrays;
-import java.util.List;
 import mate.academy.pavlocarsharingservice.dto.CarDto;
 import mate.academy.pavlocarsharingservice.dto.CarRequestDto;
 import mate.academy.pavlocarsharingservice.model.CarTypeName;
@@ -25,7 +23,6 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
