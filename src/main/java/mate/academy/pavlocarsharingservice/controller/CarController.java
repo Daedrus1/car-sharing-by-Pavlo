@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import mate.academy.pavlocarsharingservice.dto.CarDto;
 import mate.academy.pavlocarsharingservice.dto.CarRequestDto;
 import mate.academy.pavlocarsharingservice.service.CarService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -29,8 +31,8 @@ public class CarController {
     @GetMapping
     @PreAuthorize("hasAnyRole('MANAGER','CUSTOMER')")
     @Operation(summary = "Get all cars (MANAGER/CUSTOMER)")
-    public List<CarDto> getAll() {
-        return carService.getAllCars();
+    public Page<CarDto> getAll(Pageable pageable) {
+        return carService.getAllCars(pageable);
     }
 
     @GetMapping("/{id}")

@@ -9,6 +9,8 @@ import mate.academy.pavlocarsharingservice.exception.EntityNotFoundException;
 import mate.academy.pavlocarsharingservice.mapper.CarMapper;
 import mate.academy.pavlocarsharingservice.model.Car;
 import mate.academy.pavlocarsharingservice.repository.CarRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -45,13 +47,10 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
-    public List<CarDto> getAllCars() {
-        return carRepository.findAll()
-                .stream()
-                .map(carMapper::toDto)
-                .toList();
+    public Page<CarDto> getAllCars(Pageable pageable) {
+        return carRepository.findAll(pageable)
+                .map(carMapper::toDto);
     }
-
     @Override
     public CarDto getCarById(Long id) {
         Car car = carRepository.findById(id)

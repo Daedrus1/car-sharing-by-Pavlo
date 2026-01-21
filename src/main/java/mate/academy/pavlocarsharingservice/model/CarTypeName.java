@@ -1,8 +1,8 @@
 package mate.academy.pavlocarsharingservice.model;
 
 public enum CarTypeName {
-    SEDAN ,
-    SUV ,
-    HATCHBACK ,
+    SEDAN,
+    SUV,
+    HATCHBACK,
     UNIVERSAL
 }

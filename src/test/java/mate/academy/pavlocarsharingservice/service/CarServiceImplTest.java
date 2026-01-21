@@ -20,6 +20,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import static mate.academy.pavlocarsharingservice.model.CarTypeName.SEDAN;
 
@@ -270,14 +274,17 @@ class CarServiceImplTest {
     }
 
     @Test
-    @DisplayName("Given repository returns cars list, when getAllCars called, then returns mapped dto list")
+    @DisplayName("Given repository returns cars page, when getAllCars called, then returns mapped dto page")
     void getAllCars_returnsMappedDtos() {
         Car car1 = new Car();
         car1.setId(1L);
         Car car2 = new Car();
         car2.setId(2L);
 
-        when(carRepository.findAll()).thenReturn(List.of(car1, car2));
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<Car> carPage = new PageImpl<>(List.of(car1, car2), pageable, 2);
+
+        when(carRepository.findAll(pageable)).thenReturn(carPage);
 
         CarDto dto1 = new CarDto();
         dto1.setId(1L);
@@ -287,16 +294,19 @@ class CarServiceImplTest {
         when(carMapper.toDto(car1)).thenReturn(dto1);
         when(carMapper.toDto(car2)).thenReturn(dto2);
 
-        List<CarDto> actual = carService.getAllCars();
+        Page<CarDto> actual = carService.getAllCars(pageable);
 
         assertNotNull(actual);
-        assertEquals(2, actual.size());
-        assertEquals(1L, actual.get(0).getId());
-        assertEquals(2L, actual.get(1).getId());
-        verify(carRepository).findAll();
+        assertEquals(2, actual.getTotalElements());
+        assertEquals(2, actual.getContent().size());
+        assertEquals(1L, actual.getContent().get(0).getId());
+        assertEquals(2L, actual.getContent().get(1).getId());
+
+        verify(carRepository).findAll(pageable);
         verify(carMapper).toDto(car1);
         verify(carMapper).toDto(car2);
     }
+
 
     @Test
     @DisplayName("Given car exists, when getCarById called, then returns mapped dto")

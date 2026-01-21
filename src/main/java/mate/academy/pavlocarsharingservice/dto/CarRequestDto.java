@@ -1,8 +1,8 @@
 package mate.academy.pavlocarsharingservice.dto;
 
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -21,11 +21,11 @@ public class CarRequestDto {
     @NotNull
     private CarTypeName type;
 
-    @Min(0)
+    @Positive
     private int inventory;
 
     @NotNull
-    @Min(0)
+    @Positive
     private BigDecimal dailyFee;
 
 }

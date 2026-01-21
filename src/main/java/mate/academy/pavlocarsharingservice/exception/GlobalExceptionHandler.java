@@ -38,7 +38,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({IllegalStateException.class})
     public ResponseEntity<ApiError> handleConflict(IllegalStateException ex, HttpServletRequest req) {
-        // Используй IllegalStateException для «нельзя вернуть дважды», «нет инвентаря» и т. п.
         return build(HttpStatus.CONFLICT, ex.getMessage(), req);
     }
 

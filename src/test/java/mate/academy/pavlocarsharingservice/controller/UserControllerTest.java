@@ -29,7 +29,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @RequiredArgsConstructor
 @ActiveProfiles("test")
-@SuppressWarnings("removal")
 public class UserControllerTest extends TestcontainersConfig {
 
     private static final String BASE_URL = "/users";

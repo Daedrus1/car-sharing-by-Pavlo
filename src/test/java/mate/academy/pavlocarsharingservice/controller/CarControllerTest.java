@@ -25,8 +25,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import static org.junit.Assert.assertEquals;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
 @SpringBootTest
@@ -97,22 +96,22 @@ public class CarControllerTest {
 
     @Test
     @WithMockUser(username = "manager", roles = {"MANAGER"})
+    @Sql(scripts = "classpath:database.cars/clean-cars.sql",
+            executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
     @Sql(scripts = "classpath:database.cars/add-two-cars.sql",
             executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
     @Sql(scripts = "classpath:database.cars/clean-cars.sql",
             executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
-    void getAllCars_whenCarsExist_returnsListOfCars() throws Exception {
 
-        MvcResult result = mockMvc.perform(get("/cars")
+    void getAllCars_whenCarsExist_returnsPageOfCars() throws Exception {
+
+        mockMvc.perform(get("/cars")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andReturn();
-
-        String json = result.getResponse().getContentAsString();
-
-        CarDto[] cars = objectMapper.readValue(json, CarDto[].class);
-
-        assertEquals(2, cars.length);
+                .andExpect(jsonPath("$.content").isArray())
+                .andExpect(jsonPath("$.content.length()").value(2))
+                .andExpect(jsonPath("$.content[0].id").value(1))
+                .andExpect(jsonPath("$.content[1].id").value(2));
     }
 
     @Test

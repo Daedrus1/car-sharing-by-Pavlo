@@ -11,6 +11,9 @@ import org.springframework.context.annotation.Configuration;
 public class OpenApiConfig {
 
     private static final String SECURITY_SCHEME_NAME = "BearerAuth";
+    private static final String AUTHORIZATION_SCHEME_NAME = "Authorization";
+    private static final String AUTHORIZATION_BEARER_SCHEME_NAME = "Bearer";
+    private static final String JWT = "JWT";
 
     @Bean
     public OpenAPI openAPI() {
@@ -20,9 +23,9 @@ public class OpenApiConfig {
                 .components(new Components()
                         .addSecuritySchemes(SECURITY_SCHEME_NAME,
                                 new SecurityScheme()
-                                        .name("Authorization")
+                                        .name(AUTHORIZATION_SCHEME_NAME)
                                         .type(SecurityScheme.Type.HTTP)
-                                        .scheme("bearer")
-                                        .bearerFormat("JWT")));
+                                        .scheme(AUTHORIZATION_BEARER_SCHEME_NAME)
+                                        .bearerFormat(JWT)));
     }
 }

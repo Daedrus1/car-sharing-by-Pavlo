@@ -27,7 +27,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @RequiredArgsConstructor
 @ActiveProfiles("test")
-@SuppressWarnings("removal")
 public class RentalControllerTest extends TestcontainersConfig {
 
     private static final String BASE_URL = "/rentals";

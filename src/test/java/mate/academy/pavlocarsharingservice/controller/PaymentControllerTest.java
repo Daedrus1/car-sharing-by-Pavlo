@@ -31,7 +31,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@SuppressWarnings("removal")
 public class PaymentControllerTest extends TestcontainersConfig {
     private static final String BASE_URL = "/payments";
 

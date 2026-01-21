@@ -35,6 +35,6 @@ public class Car {
     @Column(nullable = false)
     private BigDecimal dailyFee;
 
-    @Column(name = "is_deleted", nullable = false)
+    @Column(nullable = false)
     private boolean isDeleted = false;
 }
